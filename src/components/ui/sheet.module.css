@@ -52,6 +52,12 @@
 }
 
 @media (max-width: 639px) {
+  /* Variables are set from visualViewport in sheet.tsx (keyboard awareness). */
+  .bottom {
+    bottom: var(--sheet-keyboard, 0px);
+    max-height: calc(var(--sheet-viewport, 100dvh) - 12px);
+  }
+
   .bottom[data-state="open"] {
     animation: sheet-in 220ms ease-out;
   }

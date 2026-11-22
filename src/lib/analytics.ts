@@ -1,7 +1,10 @@
 "use client";
 
 type EventName =
-  "contact_phone_click" | "contact_zalo_click" | "lead_submit_success";
+  | "contact_phone_click"
+  | "contact_zalo_click"
+  | "floating_signup_click"
+  | "lead_submit_success";
 
 export function trackEvent(
   event: EventName,

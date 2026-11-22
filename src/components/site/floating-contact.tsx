@@ -1,41 +1,56 @@
 "use client";
 
-import { PhoneCall, ChevronRight } from "lucide-react";
+import { ChevronRight, ClipboardList } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
-import { siteConfig } from "@/lib/site-config";
-import { ButtonLink } from "@/components/ui/button-link";
 import styles from "./floating-contact.module.css";
 
-const phone = siteConfig.phoneNumber;
+/** Cheapest plan, matching the "từ 195K" ad copy. */
+const DEFAULT_SIGNUP_PLAN = "NETVT1";
 
-// The floating Zalo button was removed on purpose: Zalo chats cannot be
-// attributed to Google Ads conversions, so leads go to the form or hotline.
+/**
+ * Opens the signup form of the default plan card. Plan cards render in both
+ * mobile and desktop trees, so pick the visible one; if none is on the page,
+ * fall back to scrolling the plans into view.
+ */
+function openDefaultSignup() {
+  const buttons = document.querySelectorAll<HTMLButtonElement>(
+    `[data-plan-signup="${DEFAULT_SIGNUP_PLAN}"]`,
+  );
+  const visible = [...buttons].find((button) => button.getClientRects().length);
+  if (visible) {
+    visible.click();
+    return;
+  }
+  document
+    .querySelector(".internet-card")
+    ?.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+// A single floating action keeps the signup form as the primary conversion.
+// The hotline stays in the footer; it is deliberately not a floating button
+// so a tel: tap is never mistaken for a registration.
 export function FloatingContact() {
-  if (!phone) return null;
   return (
-    <nav aria-label="Liên hệ nhanh" className={styles.floating}>
-      <ButtonLink
-        variant="unstyled"
-        size="unstyled"
-        href={siteConfig.phoneHref}
-        className={styles.call}
-        aria-label={`Gọi ${phone} để lắp đặt mới`}
-        title={`Gọi ${phone}`}
-        onClick={() =>
-          trackEvent("contact_phone_click", {
+    <nav aria-label="Đăng ký lắp đặt" className={styles.floating}>
+      <button
+        type="button"
+        className={styles.signup}
+        onClick={() => {
+          trackEvent("floating_signup_click", {
             page_path: window.location.pathname,
-          })
-        }
+          });
+          openDefaultSignup();
+        }}
       >
-        <PhoneCall
-          className={styles.phone}
-          size={32}
+        <ClipboardList
+          className={styles.icon}
+          size={28}
           strokeWidth={2.5}
           aria-hidden="true"
         />
         <span className={styles.label}>Lắp đặt mới</span>
         <ChevronRight size={18} strokeWidth={2.5} aria-hidden="true" />
-      </ButtonLink>
+      </button>
     </nav>
   );
 }

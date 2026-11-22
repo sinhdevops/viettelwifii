@@ -110,13 +110,28 @@ async function fillMeshForm(
       })
       .toBeLessThan(2);
   }
-  const closeButton = dialog.getByRole("button", { name: "ĐÓNG", exact: true });
+  // One close control (the X), with a 40px touch target that nothing covers.
+  const closeButton = dialog.getByRole("button", { name: "Đóng", exact: true });
   expect(
     await closeButton.evaluate((button) => {
       const bounds = button.getBoundingClientRect();
-      return document.elementFromPoint(bounds.x + 35, bounds.y + 1) === button;
+      const hit = document.elementFromPoint(
+        bounds.x + bounds.width / 2,
+        bounds.y + bounds.height / 2,
+      );
+      return (
+        bounds.width >= 40 &&
+        bounds.height >= 40 &&
+        (hit === button || button.contains(hit))
+      );
     }),
   ).toBe(true);
+  // The submit button stays visible inside the sheet without scrolling.
+  await expect(
+    dialog.getByRole("button", { name: "Xác nhận đăng ký" }),
+  ).toBeInViewport();
+  // The selected package is shown so the customer knows what they register.
+  await expect(dialog.getByText(code, { exact: true })).toBeVisible();
   await expect(dialog.getByText("Bản xem trước")).toHaveCount(0);
   await dialog
     .getByRole("textbox", { name: "Nhập họ tên" })

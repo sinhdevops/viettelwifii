@@ -18,7 +18,9 @@ import {
   useRef,
   useState,
   type ButtonHTMLAttributes,
+  type FocusEvent,
   type FormEvent,
+  type ReactNode,
 } from "react";
 import { toast } from "sonner";
 import { leadSchema } from "@/lib/lead-schema";
@@ -61,16 +63,54 @@ async function fetchPolicyVersion(): Promise<string | null> {
 const DEFAULT_POLICY_VERSION = "v1";
 
 const input =
-  "flex h-[42px] w-full rounded-xl border border-[#E9E9E9] bg-[#F4F4F4] px-3 py-2 text-16 ring-offset-white focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-gray-600 focus-visible:ring-offset-2 md:h-[52px] md:text-16 placeholder:text-[#737373]";
+  "h-12 w-full rounded-xl border border-[#DADADA] bg-white px-3.5 text-16 text-black transition-colors placeholder:text-[#8A8A8A] focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/15";
 const action =
   "inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2 px-4 py-2";
 const outline =
   "border border-primary text-primary bg-white hover:bg-red-50 hover:text-primary-dark";
-const formButton =
-  "h-[38px] w-[125px] rounded-full sm:!ml-0 md:h-[48px] md:w-[127px] md:text-16";
 const description =
   "Nhập thông tin cụ thể của quý khách để chúng tôi có thể hỗ trợ tốt nhất";
 const cityOptions = signupCities.map((city) => ({ value: city, label: city }));
+const regionLabels: Record<string, string> = {
+  "HN-HCM": "Khu vực HN & TP.HCM",
+  Other: "Khu vực Tỉnh/TP khác",
+};
+
+function FormField({
+  label,
+  htmlFor,
+  children,
+}: {
+  label: string;
+  htmlFor: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={htmlFor} className="text-sm font-medium text-[#333]">
+        {label}{" "}
+        <span className="text-primary" aria-hidden="true">
+          *
+        </span>
+      </label>
+      {children}
+    </div>
+  );
+}
+
+const coarsePointer = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(pointer: coarse)").matches;
+
+/** On phones, keep the focused field visible once the keyboard has opened. */
+function revealFocusedField(event: FocusEvent<HTMLFormElement>) {
+  const field = event.target;
+  if (!(field instanceof HTMLElement) || !coarsePointer()) return;
+  window.setTimeout(
+    () => field.scrollIntoView({ block: "center", behavior: "smooth" }),
+    300,
+  );
+}
 
 export function CollectionSignupDialog({
   dialogLabel,
@@ -302,6 +342,15 @@ export function CollectionSignupDialog({
         <SheetOverlay />
         <SheetContent
           mobileSide={pagePath === "/internet" ? "bottom" : "center"}
+          onOpenAutoFocus={(event) => {
+            // Autofocusing the first input pops the phone keyboard over the
+            // form before the customer has seen it. Focus the sheet instead.
+            if (!internetPage || !coarsePointer()) return;
+            event.preventDefault();
+            (event.target as HTMLElement | null)?.focus({
+              preventScroll: true,
+            });
+          }}
           onEscapeKeyDown={(event) => {
             if (
               document.querySelector(
@@ -321,187 +370,233 @@ export function CollectionSignupDialog({
               ? "gap-8 border-none bg-white p-6 sm:max-w-[425px]"
               : nine
                 ? "gap-0 !rounded-2xl border-none bg-transparent p-0 sm:max-w-[400px]"
-                : "gap-4 bg-white px-[18px] py-6 sm:!rounded-2xl"
+                : internetPage
+                  ? "gap-0 border-none bg-white p-0 sm:!rounded-2xl"
+                  : "gap-4 bg-white px-[18px] py-6 sm:!rounded-2xl"
           }
         >
-          <div
-            className={`flex flex-col space-y-1.5 text-center sm:text-left ${nine ? "bg-primary items-center rounded-[18px] border-x-[6px] border-white py-4" : ""}`}
-          >
-            <SheetTitle
-              className={`text-center text-lg leading-none font-semibold tracking-tight ${nine ? "font-magistral md:text-24 pb-2 text-white md:pb-4" : `font-sarabun text-text-dark md:text-24 ${sms ? "" : "pb-2 md:pb-4"}`}`}
-            >
-              {sms || nine ? "Thông báo" : "Thông tin đặt mua"}
-            </SheetTitle>
-            <SheetDescription
-              id={`${id}-description`}
-              className="md:text-16 !mt-2 text-sm text-black"
-              hidden={nine}
-            >
-              {sms ? (
-                selection.code ? (
-                  <>
-                    Để đăng ký gói cước, vui lòng soạn tin nhắn trên điện thoại
-                    theo cú pháp{" "}
-                    <span className="text-primary font-bold">
-                      {selection.code} UP
-                    </span>{" "}
-                    gửi <span className="text-primary font-bold">290</span>.
-                  </>
-                ) : (
-                  "Chưa xác định được gói từ nút đăng ký. Vui lòng đóng và chọn lại gói cước."
-                )
-              ) : (
-                description
-              )}
-            </SheetDescription>
-            {nine && (
-              <img
-                alt="banner-nine"
-                width="438"
-                height="169"
-                className="w-[250px] md:w-[300px]"
-                src="/assets/viettelup/4eab87965bb969cd46e1953f.webp"
-                srcSet="/assets/viettelup/6efa1b0ae73d1a3756c07223.webp 1x, /assets/viettelup/4eab87965bb969cd46e1953f.webp 2x"
-              />
-            )}
-          </div>
-          {sms ? (
-            <div className="flex flex-col-reverse gap-4 sm:flex-row sm:justify-center sm:space-x-2">
-              <SheetClose asChild>
-                <AppButton
-                  variant="unstyled"
-                  size="unstyled"
-                  type="button"
-                  className={`${action} ${outline} md:text-16 h-[34px] w-[124px] rounded-full md:w-[130px]`}
+          {internetPage ? (
+            <>
+              <div className="px-5 pt-3 pb-4 sm:px-6 sm:pt-6">
+                <div
+                  aria-hidden="true"
+                  className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#D9D9D9] sm:hidden"
+                />
+                <SheetTitle className="font-sarabun text-text-dark md:text-24 pr-10 text-xl leading-tight font-semibold">
+                  Thông tin đặt mua
+                </SheetTitle>
+                <SheetDescription
+                  id={`${id}-description`}
+                  className="mt-1 text-sm leading-5 text-[#5C5C5C]"
                 >
-                  Đóng
-                </AppButton>
-              </SheetClose>
-              {/* Original mobile SMS link stays on its source card; do not initiate it here. */}
-            </div>
-          ) : !internetPage ? (
-            <div className="flex flex-col gap-4 text-center text-sm text-neutral-700">
-              <p role="status">Gói này chưa hỗ trợ đăng ký qua biểu mẫu.</p>
-              <SheetClose asChild>
-                <AppButton
-                  variant="unstyled"
-                  size="unstyled"
-                  type="button"
-                  className={`${action} ${outline} md:text-16 h-[34px] w-[124px] rounded-full md:w-[130px]`}
-                >
-                  Đóng
-                </AppButton>
-              </SheetClose>
-            </div>
-          ) : (
-            <form
-              onSubmit={(event) => {
-                void submit(event);
-              }}
-            >
-              <div className="flex flex-col gap-4 text-black">
-                <div className="space-y-2">
-                  <input
-                    className={input}
-                    placeholder="Nhập họ tên"
-                    aria-label="Nhập họ tên"
-                    name="name"
-                    autoComplete="name"
-                    required
-                  />
-                </div>
-                <div className="space-y-2">
-                  <div className="relative">
+                  {description}
+                </SheetDescription>
+                {selection.code && (
+                  <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[#FFD3DC] bg-[#FFF5F7] px-4 py-3">
+                    <div className="min-w-0">
+                      <p className="text-xs text-[#6B6B6B]">Gói đã chọn</p>
+                      <p className="text-text-dark truncate text-base font-bold">
+                        {selection.code}
+                      </p>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      {selection.price && (
+                        <p className="text-primary text-base font-bold">
+                          {selection.price}
+                        </p>
+                      )}
+                      {selection.region && regionLabels[selection.region] && (
+                        <p className="text-xs text-[#6B6B6B]">
+                          {regionLabels[selection.region]}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+              <form
+                onSubmit={(event) => {
+                  void submit(event);
+                }}
+                onFocus={revealFocusedField}
+                className="flex flex-col"
+              >
+                <div className="flex flex-col gap-3.5 px-5 pb-5 sm:px-6">
+                  <FormField label="Họ tên" htmlFor={`${id}-name`}>
                     <input
+                      id={`${id}-name`}
                       className={input}
-                      placeholder="Nhập số điện thoại"
+                      placeholder="VD: Nguyễn Văn A"
+                      aria-label="Nhập họ tên"
+                      name="name"
+                      autoComplete="name"
+                      enterKeyHint="next"
+                      required
+                    />
+                  </FormField>
+                  <FormField label="Số điện thoại" htmlFor={`${id}-phone`}>
+                    <input
+                      id={`${id}-phone`}
+                      className={input}
+                      placeholder="VD: 0912 345 678"
                       aria-label="Nhập số điện thoại"
                       aria-required="true"
                       name="phone"
+                      type="tel"
                       inputMode="tel"
                       autoComplete="tel"
+                      enterKeyHint="next"
                       required
                     />
-                    <span
-                      className="text-14 text-primary absolute top-[12px] left-[151px]"
-                      aria-hidden="true"
-                    >
-                      *
-                    </span>
+                  </FormField>
+                  <div className="grid gap-3.5 min-[420px]:grid-cols-2">
+                    <FormField label="Tỉnh/Thành phố" htmlFor={`${id}-city`}>
+                      <CollectionSelect
+                        id={`${id}-city`}
+                        label="Chọn tỉnh/thành phố"
+                        placeholder="Chọn tỉnh/thành"
+                        value={city}
+                        options={cityOptions}
+                        onChange={(value) => {
+                          setCity(value);
+                          setWard("");
+                        }}
+                      />
+                    </FormField>
+                    <FormField label="Phường/Xã" htmlFor={`${id}-ward`}>
+                      <CollectionSelect
+                        id={`${id}-ward`}
+                        label="Chọn phường/xã"
+                        placeholder={
+                          city ? "Chọn phường/xã" : "Chọn tỉnh trước"
+                        }
+                        disabled={!wards.length}
+                        value={ward}
+                        options={wards.map((entry) => ({
+                          value: entry.ward_code,
+                          label: entry.name,
+                        }))}
+                        onChange={setWard}
+                      />
+                    </FormField>
                   </div>
+                  <FormField label="Địa chỉ lắp đặt" htmlFor={`${id}-address`}>
+                    <input
+                      id={`${id}-address`}
+                      className={input}
+                      placeholder="Số nhà, tên đường, thôn/xóm"
+                      aria-label="Nhập địa chỉ"
+                      name="address"
+                      autoComplete="street-address"
+                      enterKeyHint="done"
+                      required
+                    />
+                  </FormField>
                 </div>
-                <div className="space-y-2">
-                  <CollectionSelect
-                    label="Chọn tỉnh/thành phố"
-                    placeholder="Chọn tỉnh/thành phố *"
-                    value={city}
-                    options={cityOptions}
-                    onChange={(value) => {
-                      setCity(value);
-                      setWard("");
-                    }}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <CollectionSelect
-                    label="Chọn phường/xã"
-                    placeholder="Chọn phường/xã *"
-                    disabled={!wards.length}
-                    value={ward}
-                    options={wards.map((entry) => ({
-                      value: entry.ward_code,
-                      label: entry.name,
-                    }))}
-                    onChange={setWard}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <input
-                    className={input}
-                    placeholder="Nhập địa chỉ"
-                    aria-label="Nhập địa chỉ"
-                    name="address"
-                    autoComplete="street-address"
-                    required
-                  />
-                </div>
-              </div>
-              <input
-                name="company"
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  left: "-9999px",
-                  width: 1,
-                  height: 1,
-                  opacity: 0,
-                  pointerEvents: "none",
-                }}
-              />
-              <div className="flex justify-center gap-4 pt-5">
-                <SheetClose asChild>
+                <input
+                  name="company"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    left: "-9999px",
+                    width: 1,
+                    height: 1,
+                    opacity: 0,
+                    pointerEvents: "none",
+                  }}
+                />
+                {/* Sticky so the submit button stays reachable while scrolling. */}
+                <div className="sticky bottom-0 z-10 border-t border-[#EFEFEF] bg-white px-5 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] sm:px-6 sm:pb-6">
                   <AppButton
                     variant="unstyled"
                     size="unstyled"
-                    type="button"
-                    className={`${action} ${outline} ${formButton}`}
+                    className={`${action} bg-primary hover:bg-primary-dark h-12 w-full rounded-full text-base font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60`}
+                    type="submit"
+                    disabled={submitting}
                   >
-                    ĐÓNG
+                    {submitting ? "Đang gửi…" : "Xác nhận đăng ký"}
                   </AppButton>
-                </SheetClose>
-                <AppButton
-                  variant="unstyled"
-                  size="unstyled"
-                  className={`${action} bg-primary hover:bg-primary-dark text-gray-50 disabled:cursor-not-allowed disabled:opacity-50 ${formButton}`}
-                  type="submit"
-                  disabled={submitting}
+                  <p className="mt-2 text-center text-xs text-[#8A8A8A]">
+                    Chúng tôi sẽ gọi lại để tư vấn và hẹn lịch lắp đặt.
+                  </p>
+                </div>
+              </form>
+            </>
+          ) : (
+            <>
+              <div
+                className={`flex flex-col space-y-1.5 text-center sm:text-left ${nine ? "bg-primary items-center rounded-[18px] border-x-[6px] border-white py-4" : ""}`}
+              >
+                <SheetTitle
+                  className={`text-center text-lg leading-none font-semibold tracking-tight ${nine ? "font-magistral md:text-24 pb-2 text-white md:pb-4" : `font-sarabun text-text-dark md:text-24 ${sms ? "" : "pb-2 md:pb-4"}`}`}
                 >
-                  {submitting ? "ĐANG GỬI…" : "XÁC NHẬN"}
-                </AppButton>
+                  {sms || nine ? "Thông báo" : "Thông tin đặt mua"}
+                </SheetTitle>
+                <SheetDescription
+                  id={`${id}-description`}
+                  className="md:text-16 !mt-2 text-sm text-black"
+                  hidden={nine}
+                >
+                  {sms ? (
+                    selection.code ? (
+                      <>
+                        Để đăng ký gói cước, vui lòng soạn tin nhắn trên điện
+                        thoại theo cú pháp{" "}
+                        <span className="text-primary font-bold">
+                          {selection.code} UP
+                        </span>{" "}
+                        gửi <span className="text-primary font-bold">290</span>.
+                      </>
+                    ) : (
+                      "Chưa xác định được gói từ nút đăng ký. Vui lòng đóng và chọn lại gói cước."
+                    )
+                  ) : (
+                    description
+                  )}
+                </SheetDescription>
+                {nine && (
+                  <img
+                    alt="banner-nine"
+                    width="438"
+                    height="169"
+                    className="w-[250px] md:w-[300px]"
+                    src="/assets/viettelup/4eab87965bb969cd46e1953f.webp"
+                    srcSet="/assets/viettelup/6efa1b0ae73d1a3756c07223.webp 1x, /assets/viettelup/4eab87965bb969cd46e1953f.webp 2x"
+                  />
+                )}
               </div>
-            </form>
+              {sms ? (
+                <div className="flex flex-col-reverse gap-4 sm:flex-row sm:justify-center sm:space-x-2">
+                  <SheetClose asChild>
+                    <AppButton
+                      variant="unstyled"
+                      size="unstyled"
+                      type="button"
+                      className={`${action} ${outline} md:text-16 h-[34px] w-[124px] rounded-full md:w-[130px]`}
+                    >
+                      Đóng
+                    </AppButton>
+                  </SheetClose>
+                  {/* Original mobile SMS link stays on its source card; do not initiate it here. */}
+                </div>
+              ) : !internetPage ? (
+                <div className="flex flex-col gap-4 text-center text-sm text-neutral-700">
+                  <p role="status">Gói này chưa hỗ trợ đăng ký qua biểu mẫu.</p>
+                  <SheetClose asChild>
+                    <AppButton
+                      variant="unstyled"
+                      size="unstyled"
+                      type="button"
+                      className={`${action} ${outline} md:text-16 h-[34px] w-[124px] rounded-full md:w-[130px]`}
+                    >
+                      Đóng
+                    </AppButton>
+                  </SheetClose>
+                </div>
+              ) : null}
+            </>
           )}
           <SheetClose asChild>
             <AppButton
@@ -509,7 +604,7 @@ export function CollectionSignupDialog({
               size="unstyled"
               type="button"
               aria-label="Đóng"
-              className="btn-close absolute top-4 right-4 rounded-sm opacity-70 ring-offset-white transition-opacity hover:opacity-100 focus:ring-2 focus:ring-gray-950 focus:ring-offset-2 focus:outline-none"
+              className="btn-close absolute top-3 right-3 flex size-10 items-center justify-center rounded-full text-[#4A4A4A] ring-offset-white transition-colors hover:bg-[#F2F2F2] focus:ring-2 focus:ring-gray-950 focus:ring-offset-2 focus:outline-none sm:top-4 sm:right-4"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

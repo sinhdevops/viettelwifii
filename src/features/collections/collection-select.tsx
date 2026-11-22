@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 export type CollectionSelectOption = { value: string; label: string };
 
 export function CollectionSelect({
+  id: triggerId,
   label,
   placeholder,
   value,
@@ -12,6 +13,8 @@ export function CollectionSelect({
   disabled = false,
   onChange,
 }: {
+  /** Lets a visible <label htmlFor> point at the trigger. */
+  id?: string;
   label: string;
   placeholder: string;
   value: string;
@@ -111,6 +114,7 @@ export function CollectionSelect({
     <>
       <button
         ref={trigger}
+        id={triggerId}
         type="button"
         role="combobox"
         aria-label={label}
@@ -122,7 +126,7 @@ export function CollectionSelect({
         disabled={disabled}
         onClick={() => (open ? close() : show())}
         onKeyDown={onKeyDown}
-        className={`text-16 flex h-[42px] w-full items-center justify-between rounded-xl border border-[#E9E9E9] bg-[#F4F4F4] px-3 py-2 text-left focus-visible:ring-[1.5px] focus-visible:ring-gray-600 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 md:h-[52px] ${selected ? "text-black" : "text-[#737373]"}`}
+        className={`text-16 focus-visible:border-primary focus-visible:ring-primary/15 flex h-12 w-full items-center justify-between rounded-xl border border-[#DADADA] bg-white px-3.5 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-[#F5F5F5] disabled:text-[#A3A3A3] ${selected ? "text-black" : "text-[#8A8A8A]"}`}
       >
         <span className="truncate">{selected?.label ?? placeholder}</span>
         <svg
@@ -171,7 +175,7 @@ export function CollectionSelect({
             onMouseDown={(event) => event.preventDefault()}
             onMouseEnter={() => setActive(index)}
             onClick={() => choose(option)}
-            className={`block w-full rounded-lg px-3 py-2 text-left text-sm focus-visible:outline-none ${index === active ? "bg-[#FFF0F3] text-[#D0002F]" : "text-[#282828] hover:bg-[#F4F4F4]"}`}
+            className={`block min-h-11 w-full rounded-lg px-3 py-2.5 text-left text-[15px] focus-visible:outline-none ${index === active ? "bg-[#FFF0F3] text-[#D0002F]" : "text-[#282828] hover:bg-[#F4F4F4]"}`}
           >
             {option.label}
           </button>

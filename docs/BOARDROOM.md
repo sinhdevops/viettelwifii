@@ -1,5 +1,12 @@
 # BOARDROOM — ĐIỀU PHỐI ĐỘI AGENT VIETTELUP
 
+### SIGNUP-MOBILE-UX-20261122 — tích hợp bởi lead, chờ nghiệm thu
+
+- User báo modal đăng ký Internet trên mobile khó đọc/khó bấm (ảnh iPhone: bàn phím bật ngay và che form). Nguyên nhân: Radix tự focus ô Họ tên khi mở; bottom sheet cố định đáy layout nên bàn phím iOS đè lên ô dưới và nút gửi; ô chỉ có placeholder.
+- `collection-signup-dialog.tsx` (chỉ nhánh /internet; SMS/Nine giữ markup cũ): thanh kéo, thẻ "Gói đã chọn" (mã gói, giá, khu vực), nhãn rõ cho từng ô (giữ aria-label cũ), ô cao 48px, tỉnh/phường 2 cột từ 420px, `type=tel`/`enterKeyHint`; một nút "Xác nhận đăng ký" full-width dính đáy sheet; bỏ nút ĐÓNG trùng, nút X 40px. Thiết bị cảm ứng không tự focus ô đầu; ô được focus tự cuộn vào giữa.
+- `components/ui/sheet.tsx`: bottom sheet theo `visualViewport` (`--sheet-keyboard`/`--sheet-viewport`) để nằm trên bàn phím và vừa vùng nhìn thấy; ghép ref với ref của Radix Portal/Presence (trước đây spread props ghi đè). `collection-select.tsx`: prop `id`, cao 48px, option ≥44px.
+- Self-check: tsc/ESLint/Prettier PASS; unit 242/242; `next build` PASS; e2e internet-lead 24/24 trên dev (đã cập nhật kiểm tra nút đóng X ≥40px, nút gửi trong viewport, hiển thị mã gói). Playwright iPhone 13: nút gửi trong màn hình ở 664px và khi vùng nhìn còn 420px (sheet 408px, cuộn trong). Chưa thử trên iPhone thật với bàn phím thật. Chưa commit/deploy.
+
 ### HIDE-FLOATING-ZALO-20261118 — tích hợp bởi lead
 
 - User yêu cầu ẩn nút Zalo nổi trên `/internet` vì chat Zalo khó đo chuyển đổi Google Ads. Bỏ nút Zalo khỏi `src/components/site/floating-contact.tsx` (và style `.zalo`); giữ nút hotline "Lắp đặt mới". `NEXT_PUBLIC_ZALO_URL` không còn hiển thị nút nổi nhưng vẫn được Google Ads tag nhận diện nếu có link Zalo khác.
