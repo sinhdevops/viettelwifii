@@ -76,6 +76,10 @@ export const leadSchema = z
       path: ["installation"],
     },
   );
+/** itemId for an Internet installation request where no plan was chosen yet. */
+export const INTERNET_GENERAL_ITEM_ID = "/internet";
+export const INTERNET_GENERAL_NOTE = "Chưa chọn gói, cần tư vấn gói phù hợp.";
+
 export type LeadPayload = z.input<typeof leadSchema>;
 export type ValidatedLead = z.output<typeof leadSchema>;
 

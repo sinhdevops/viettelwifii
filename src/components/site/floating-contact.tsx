@@ -1,46 +1,48 @@
 "use client";
 
-import { ChevronRight, ClipboardList } from "lucide-react";
+import { ChevronRight, ClipboardList, Phone } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { siteConfig } from "@/lib/site-config";
+import { ButtonLink } from "@/components/ui/button-link";
+import { CollectionDialogButton } from "@/features/collections/collection-controls";
 import styles from "./floating-contact.module.css";
 
-/** Cheapest plan, matching the "từ 195K" ad copy. */
-const DEFAULT_SIGNUP_PLAN = "NETVT1";
+const phone = siteConfig.phoneNumber;
 
-/**
- * Opens the signup form of the default plan card. Plan cards render in both
- * mobile and desktop trees, so pick the visible one; if none is on the page,
- * fall back to scrolling the plans into view.
- */
-function openDefaultSignup() {
-  const buttons = document.querySelectorAll<HTMLButtonElement>(
-    `[data-plan-signup="${DEFAULT_SIGNUP_PLAN}"]`,
-  );
-  const visible = [...buttons].find((button) => button.getClientRects().length);
-  if (visible) {
-    visible.click();
-    return;
-  }
-  document
-    .querySelector(".internet-card")
-    ?.scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-// A single floating action keeps the signup form as the primary conversion.
-// The hotline stays in the footer; it is deliberately not a floating button
-// so a tel: tap is never mistaken for a registration.
+// The signup form is the primary action: "Lắp đặt mới" opens it without a
+// pre-selected plan (staff recommend one on the call back). Calling stays
+// available as a small, clearly labelled secondary icon so a tel: tap is never
+// mistaken for a registration.
 export function FloatingContact() {
   return (
     <nav aria-label="Đăng ký lắp đặt" className={styles.floating}>
-      <button
+      {phone && (
+        <ButtonLink
+          variant="unstyled"
+          size="unstyled"
+          href={siteConfig.phoneHref}
+          className={styles.call}
+          aria-label={`Gọi ${phone}`}
+          title={`Gọi ${phone}`}
+          onClick={() =>
+            trackEvent("contact_phone_click", {
+              page_path: window.location.pathname,
+            })
+          }
+        >
+          <Phone size={22} strokeWidth={2.5} aria-hidden="true" />
+        </ButtonLink>
+      )}
+      <CollectionDialogButton
         type="button"
+        dialogLabel="Lắp đặt mới"
+        pagePath="/internet"
         className={styles.signup}
-        onClick={() => {
+        onClick={() =>
           trackEvent("floating_signup_click", {
             page_path: window.location.pathname,
-          });
-          openDefaultSignup();
-        }}
+          })
+        }
       >
         <ClipboardList
           className={styles.icon}
@@ -50,7 +52,7 @@ export function FloatingContact() {
         />
         <span className={styles.label}>Lắp đặt mới</span>
         <ChevronRight size={18} strokeWidth={2.5} aria-hidden="true" />
-      </button>
+      </CollectionDialogButton>
     </nav>
   );
 }

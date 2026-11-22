@@ -289,6 +289,33 @@ describe("Internet collection lead delivery without manual gates", () => {
     expect(store.saveLead).not.toHaveBeenCalled();
   });
 
+  it("accepts a general installation request without a chosen plan", async () => {
+    setup();
+    const response = await POST(
+      request({
+        ...payload,
+        itemId: "/internet",
+        itemTitle: "Tư vấn lắp đặt",
+        note: "Chưa chọn gói, cần tư vấn gói phù hợp.",
+      }),
+    );
+    expect(response.status).toBe(200);
+    expect(store.saveLead).toHaveBeenCalledWith(
+      expect.objectContaining({ itemId: "/internet" }),
+      expect.any(String),
+      expect.anything(),
+    );
+  });
+
+  it("only accepts the general request from the Internet collection", async () => {
+    setup();
+    const response = await POST(
+      request({ ...payload, itemId: "/internet", pagePath: "/" }),
+    );
+    expect(response.status).toBe(400);
+    expect(store.saveLead).not.toHaveBeenCalled();
+  });
+
   it.each([true, false, undefined])(
     "rejects stale policy versions with consent %s",
     async (privacyConsent) => {

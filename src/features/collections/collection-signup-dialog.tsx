@@ -23,7 +23,11 @@ import {
   type ReactNode,
 } from "react";
 import { toast } from "sonner";
-import { leadSchema } from "@/lib/lead-schema";
+import {
+  INTERNET_GENERAL_ITEM_ID,
+  INTERNET_GENERAL_NOTE,
+  leadSchema,
+} from "@/lib/lead-schema";
 import { trackLeadFormConversion } from "@/lib/gtag";
 import { CollectionSelect } from "./collection-select";
 import {
@@ -164,12 +168,8 @@ export function CollectionSignupDialog({
     const code = selection.code?.trim();
     const selectedWard = wards.find((entry) => entry.ward_code === ward)?.name;
     const address = String(form.get("address") ?? "").trim();
-    if (!code) {
-      toast.error(
-        "Chưa xác định được gói cước. Vui lòng đóng và chọn lại gói.",
-      );
-      return;
-    }
+    // No code means the floating "Lắp đặt mới" button: a general request
+    // where staff recommend a plan when they call back.
     if (!city || !selectedWard || !address) {
       toast.error("Vui lòng nhập đầy đủ địa chỉ lắp đặt.");
       return;
@@ -192,6 +192,7 @@ export function CollectionSignupDialog({
     const parsed = leadSchema.safeParse({
       name: String(form.get("name") ?? ""),
       phone: String(form.get("phone") ?? ""),
+      note: code ? "" : INTERNET_GENERAL_NOTE,
       installation: {
         city,
         wardCode: ward,
@@ -200,8 +201,8 @@ export function CollectionSignupDialog({
         region: selection.region,
         displayedPrice: selection.price,
       },
-      itemId: `/internet/${code}`,
-      itemTitle: code,
+      itemId: code ? `/internet/${code}` : INTERNET_GENERAL_ITEM_ID,
+      itemTitle: code || "Tư vấn lắp đặt",
       pagePath,
       attribution,
       // Replaced with the server's version just before sending.

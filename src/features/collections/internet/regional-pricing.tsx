@@ -56,7 +56,6 @@ export function InternetRegionalPricing({
           <CollectionDialogButton
             className="bg-primary hover:bg-primary-dark !text-10 inline-flex h-[26px] items-center justify-center rounded-[10px] px-3.5 py-2 text-sm leading-[20px] font-medium whitespace-nowrap text-white ring-offset-white transition-colors focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 md:h-[42px] md:rounded-2xl md:px-6 md:!text-[15px] md:font-bold dark:bg-gray-50 dark:text-gray-900 dark:ring-offset-gray-950 dark:hover:bg-gray-50/90 dark:focus-visible:ring-gray-300"
             type="button"
-            data-plan-signup={code}
             dialogLabel="Đăng ký"
             pagePath="/internet"
           >

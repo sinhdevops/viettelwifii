@@ -1,7 +1,11 @@
 import "server-only";
 import type { NextRequest } from "next/server";
 import type { PageContent } from "@/lib/content-schema";
-import { formatInstallation, type ValidatedLead } from "@/lib/lead-schema";
+import {
+  formatInstallation,
+  INTERNET_GENERAL_ITEM_ID,
+  type ValidatedLead,
+} from "@/lib/lead-schema";
 import { getPage } from "@/lib/server/page-repository";
 import { siteConfig } from "@/lib/site-config";
 import {
@@ -66,6 +70,15 @@ export function isAllowedOrigin(req: NextRequest): boolean {
 /** Resolve the product from server content; never trust the client title. */
 export function resolveLeadProduct(lead: ValidatedLead): PageContent | null {
   const sourcePage = getPage(lead.pagePath);
+  // General installation request from the Internet collection's floating
+  // "Lắp đặt mới" button: the customer has not picked a plan yet.
+  if (
+    lead.itemId === INTERNET_GENERAL_ITEM_ID &&
+    lead.pagePath === INTERNET_GENERAL_ITEM_ID
+  )
+    return sourcePage?.status === "ready" && sourcePage.kind === "collection"
+      ? sourcePage
+      : null;
   const productPage = getPage(lead.itemId);
   if (
     !productPage ||
