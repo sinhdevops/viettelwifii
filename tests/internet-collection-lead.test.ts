@@ -307,6 +307,30 @@ describe("Internet collection lead delivery without manual gates", () => {
     );
   });
 
+  it("accepts the quick hero form with phone and plan but no address", async () => {
+    setup();
+    const { installation: _omit, ...rest } = payload;
+    void _omit;
+    const response = await POST(
+      request({
+        ...rest,
+        name: "Khách form nhanh",
+        itemId: "/internet/NETVT1",
+        itemTitle: "NETVT1",
+        note: "Form nhanh. Gói quan tâm: NETVT1.",
+        quickLead: true,
+      }),
+    );
+    expect(response.status).toBe(200);
+    expect(store.saveLead).toHaveBeenCalled();
+  });
+
+  it("still requires an address on /internet without the quick flag", () => {
+    const { installation: _omit, ...rest } = payload;
+    void _omit;
+    expect(leadSchema.safeParse(rest).success).toBe(false);
+  });
+
   it("only accepts the general request from the Internet collection", async () => {
     setup();
     const response = await POST(

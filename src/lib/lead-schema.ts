@@ -61,6 +61,8 @@ export const leadSchema = z
         "Phiên bản Chính sách bảo mật không hợp lệ",
       ),
     company: z.string().max(100).default(""), // honeypot
+    // Quick hero form on /internet: phone + plan only, address taken on the call.
+    quickLead: z.boolean().optional(),
   })
   .refine(
     (lead) => lead.pagePath === "/internet" || lead.privacyConsent === true,
@@ -70,7 +72,10 @@ export const leadSchema = z
     },
   )
   .refine(
-    (lead) => lead.pagePath !== "/internet" || lead.installation !== undefined,
+    (lead) =>
+      lead.pagePath !== "/internet" ||
+      lead.installation !== undefined ||
+      lead.quickLead === true,
     {
       message: "Vui lòng nhập đầy đủ địa chỉ lắp đặt.",
       path: ["installation"],
@@ -79,6 +84,8 @@ export const leadSchema = z
 /** itemId for an Internet installation request where no plan was chosen yet. */
 export const INTERNET_GENERAL_ITEM_ID = "/internet";
 export const INTERNET_GENERAL_NOTE = "Chưa chọn gói, cần tư vấn gói phù hợp.";
+/** Placeholder name for the quick form, which only asks for a phone number. */
+export const QUICK_LEAD_NAME = "Khách form nhanh";
 
 export type LeadPayload = z.input<typeof leadSchema>;
 export type ValidatedLead = z.output<typeof leadSchema>;

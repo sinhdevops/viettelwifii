@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { sourceAsset } from "@/lib/viettelup-source-assets";
 import type { CSSProperties } from "react";
+import { InternetQuickLeadForm } from "./quick-lead-form";
 export function InternetHero() {
   return (
     <div className="relative container pt-12 pb-8 md:pt-[50px] md:pb-0">
@@ -60,6 +61,9 @@ export function InternetHero() {
             </div>
           </div>
         </div>
+      </div>
+      <div className="relative z-[1] mt-20 px-1 md:mt-0 md:px-0 md:pb-10">
+        <InternetQuickLeadForm />
       </div>
       <div className="absolute top-6 right-0 md:top-0">
         <img
