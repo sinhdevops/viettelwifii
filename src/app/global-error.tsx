@@ -140,10 +140,10 @@ export default function GlobalError({ retry }: { retry: () => void }) {
             >
               Cần hỗ trợ? Gọi{" "}
               <a
-                href="tel:0325610016"
+                href="tel:+84325610016"
                 style={{ color: "#ed1c24", fontWeight: 700 }}
               >
-                0325610016
+                0325 610 016
               </a>
               .
             </p>

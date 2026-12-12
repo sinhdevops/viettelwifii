@@ -71,7 +71,7 @@ export function SiteFooter({
                   height={18}
                 />
                 <p>
-                  Điện thoại: <a href="tel:0325610016">0325610016</a>
+                  Điện thoại: <a href="tel:+84325610016">0325 610 016</a>
                 </p>
               </div>
               <div className="flex items-center gap-1 fill-black">

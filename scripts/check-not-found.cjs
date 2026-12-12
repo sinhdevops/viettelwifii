@@ -38,7 +38,7 @@ let browser;
       /noindex/,
     );
     assert.equal(await page.locator("footer").count(), 1);
-    assert.match(await page.locator("footer").innerText(), /0325610016/);
+    assert.match(await page.locator("footer").innerText(), /0325 610 016/);
     assert.match(
       await page.locator("footer").innerText(),
       /Ông Ích Khiêm, Cẩm Lệ, Đà Nẵng/,

@@ -11,10 +11,10 @@ let browser;
     p.on("pageerror", (e) => errors.push(e.message));
     await p.goto("http://localhost:3000", { waitUntil: "networkidle" });
     const link = p.getByRole("link", {
-      name: "Gọi 0325610016 để lắp đặt mới",
+      name: "Gọi 0325 610 016 để lắp đặt mới",
       exact: true,
     });
-    assert.equal(await link.getAttribute("href"), "tel:0325610016");
+    assert.equal(await link.getAttribute("href"), "tel:+84325610016");
     const metrics = await link.evaluate((e) => {
       const r = e.getBoundingClientRect(),
         s = getComputedStyle(e),
@@ -48,7 +48,7 @@ let browser;
       await link.waitFor({ state: "visible" });
     }
     assert.deepEqual(errors, []);
-    results.push({ width, ...metrics, href: "tel:0325610016", errors });
+    results.push({ width, ...metrics, href: "tel:+84325610016", errors });
     await p.close();
   }
   fs.writeFileSync(

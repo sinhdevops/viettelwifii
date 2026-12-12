@@ -27,6 +27,18 @@ describe("deployment domain configuration", () => {
     ])
       expect(() => parseSiteOrigin(value)).toThrow();
   });
+  it("shows the hotline with a leading 0 and dials E.164", () => {
+    for (const raw of ["0325610016", "0325 610 016", "+84325610016"]) {
+      vi.stubEnv("NEXT_PUBLIC_PHONE_NUMBER", raw);
+      expect(siteConfig.phoneNumber).toBe("0325 610 016");
+      expect(siteConfig.phoneHref).toBe("tel:+84325610016");
+    }
+    vi.stubEnv("NEXT_PUBLIC_PHONE_NUMBER", "18008168");
+    expect(siteConfig.phoneNumber).toBe("18008168");
+    expect(siteConfig.phoneHref).toBe("tel:18008168");
+    vi.stubEnv("NEXT_PUBLIC_PHONE_NUMBER", "");
+    expect(siteConfig.phoneNumber).toBe("");
+  });
   it("keeps site links on the configured host", () => {
     for (const path of [
       "https://other.example",

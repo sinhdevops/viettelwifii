@@ -22,12 +22,40 @@ export function parseSiteOrigin(value: string | undefined): string {
   return url.origin;
 }
 
+/**
+ * Formats a Vietnamese number for the site: the familiar 0-prefixed form for
+ * visitors ("0325 610 016") and E.164 for tel: links ("+84325610016"), which
+ * matches the +84 call asset in Google Ads. Numbers that are not 9-digit VN
+ * subscribers are returned unchanged.
+ */
+export function formatSitePhone(raw: string): {
+  display: string;
+  e164: string;
+} {
+  const digits = raw.replace(/\D/g, "");
+  const national = digits.startsWith("84")
+    ? digits.slice(2)
+    : digits.startsWith("0")
+      ? digits.slice(1)
+      : "";
+  if (!/^[1-9]\d{8}$/.test(national))
+    return { display: raw, e164: raw.replace(/[^+\d]/g, "") };
+  return {
+    display: `0${national.slice(0, 3)} ${national.slice(3, 6)} ${national.slice(6)}`,
+    e164: `+84${national}`,
+  };
+}
+
 export const siteConfig = {
+  /** Hotline as shown to visitors, e.g. "0325 610 016". */
   get phoneNumber(): string {
-    return process.env.NEXT_PUBLIC_PHONE_NUMBER?.trim() || "";
+    const raw = process.env.NEXT_PUBLIC_PHONE_NUMBER?.trim() || "";
+    return raw ? formatSitePhone(raw).display : "";
   },
+  /** Dial link in E.164, e.g. "tel:+84325610016". */
   get phoneHref(): string {
-    return `tel:${this.phoneNumber.replace(/[^+\d]/g, "")}`;
+    const raw = process.env.NEXT_PUBLIC_PHONE_NUMBER?.trim() || "";
+    return `tel:${formatSitePhone(raw).e164}`;
   },
   get origin(): string {
     // Keep this direct access so Next can inline NEXT_PUBLIC_ in browser bundles.
