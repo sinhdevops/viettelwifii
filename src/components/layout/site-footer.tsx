@@ -1,6 +1,7 @@
 "use client";
-import { siteConfig } from "@/lib/site-config";
+import { siteBusiness, siteConfig } from "@/lib/site-config";
 
+import { Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -83,7 +84,16 @@ export function SiteFooter({
                   width={18}
                   height={18}
                 />
-                <p>Khu vực: Ông Ích Khiêm, Cẩm Lệ, Đà Nẵng</p>
+                <p>Địa chỉ: {siteBusiness.address}</p>
+              </div>
+              <div className="flex items-center gap-1">
+                <Mail size={18} aria-hidden="true" />
+                <p>
+                  Email:{" "}
+                  <a href={`mailto:${siteBusiness.email}`}>
+                    {siteBusiness.email}
+                  </a>
+                </p>
               </div>
             </div>
           </div>
@@ -111,6 +121,14 @@ export function SiteFooter({
             </nav>
           )}
         </div>
+      </div>
+      <div
+        className={`text-14 container mx-auto px-4 pb-6 text-center ${sectionTextClass}`}
+      >
+        <p>
+          <strong>{siteBusiness.legalName}</strong>
+        </p>
+        <p>{siteBusiness.disclosure}</p>
       </div>
       <div className="bg-primary flex justify-center pt-[8px] pb-[11px] text-[#ffffffbd]">
         <p>

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import {
   ChevronRight,
   Clock3,
+  Mail,
   MapPin,
   Phone,
   ShieldAlert,
@@ -12,7 +13,7 @@ import {
 import { PageJsonLd } from "./page-json-ld";
 import { ButtonLink } from "@/components/ui/button-link";
 import { isPublicationEnabled } from "@/features/seo/page-seo";
-import { siteConfig } from "@/lib/site-config";
+import { siteBusiness, siteConfig } from "@/lib/site-config";
 import { isSiteRouteRenderable, siteRouteDefinitions } from "@/lib/site-routes";
 import styles from "./site-info-page.module.css";
 
@@ -201,8 +202,15 @@ export function SiteInfoPage({
                 )}
                 <p className={styles.contactRow}>
                   <MapPin size={17} aria-hidden="true" />
-                  <span>Ông Ích Khiêm, Cẩm Lệ, Đà Nẵng</span>
+                  <span>{siteBusiness.address}</span>
                 </p>
+                <a
+                  className={styles.contactRow}
+                  href={`mailto:${siteBusiness.email}`}
+                >
+                  <Mail size={17} aria-hidden="true" />
+                  <span>{siteBusiness.email}</span>
+                </a>
                 <p className={styles.contactRow}>
                   <Clock3 size={17} aria-hidden="true" />
                   <span>Hỗ trợ hằng ngày</span>

@@ -46,6 +46,19 @@ export function formatSitePhone(raw: string): {
   };
 }
 
+/**
+ * The business behind the site. The name and address match the verified Google
+ * Ads payments profile; keep them identical so policy reviews can match them.
+ */
+export const siteBusiness = {
+  legalName: "CÔNG TY TNHH MTV SƠN TRÀ PHÁT",
+  address: "Thôn Dương Sơn, Xã Hoà Tiến, Đà Nẵng",
+  email: "letradn93@gmail.com",
+  /** Relationship with the carrier, shown wherever the business is named. */
+  disclosure:
+    "Website tư vấn và nhận đăng ký lắp đặt dịch vụ Viettel, không phải website chính thức của Viettel.",
+} as const;
+
 export const siteConfig = {
   /** Hotline as shown to visitors, e.g. "0325 610 016". */
   get phoneNumber(): string {

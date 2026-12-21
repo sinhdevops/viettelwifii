@@ -41,7 +41,7 @@ let browser;
     assert.match(await page.locator("footer").innerText(), /0325 610 016/);
     assert.match(
       await page.locator("footer").innerText(),
-      /Ông Ích Khiêm, Cẩm Lệ, Đà Nẵng/,
+      /Thôn Dương Sơn, Xã Hoà Tiến, Đà Nẵng/,
     );
     assert.equal(
       await page.evaluate(

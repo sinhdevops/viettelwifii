@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteInfoPage } from "@/components/site-pages/site-info-page";
 import { metadataForSiteRoute } from "@/lib/site-page-metadata";
-import { siteConfig } from "@/lib/site-config";
+import { siteBusiness, siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = metadataForSiteRoute("/lien-he");
 
@@ -17,7 +17,7 @@ export default function ContactPage() {
     <SiteInfoPage
       path="/lien-he"
       title="Liên hệ"
-      intro="Thông tin liên hệ do người quản lý website cung cấp. Vui lòng kiểm tra lại thông tin hiện hành trước khi thực hiện giao dịch."
+      intro="Liên hệ để được tư vấn gói cước và đăng ký lắp đặt Internet, WiFi Viettel tại nhà."
       secondaryHref="/internet"
       secondaryLabel="Xem Internet"
       sections={[
@@ -40,15 +40,38 @@ export default function ContactPage() {
           ),
         },
         {
-          heading: "Khu vực liên hệ",
+          heading: "Thông tin công ty",
           content: (
-            <>
-              <p>Ông Ích Khiêm, Cẩm Lệ, Đà Nẵng.</p>
-              <p>
-                Đây chưa phải địa chỉ đăng ký đầy đủ. Email liên hệ và địa chỉ
-                đầy đủ cần được xác nhận trước khi website mở công khai.
-              </p>
-            </>
+            <ul>
+              <li>
+                Tên công ty: <strong>{siteBusiness.legalName}</strong>
+              </li>
+              <li>Địa chỉ: {siteBusiness.address}</li>
+              {siteConfig.phoneNumber && (
+                <li>
+                  Điện thoại:{" "}
+                  <a href={siteConfig.phoneHref}>{siteConfig.phoneNumber}</a>
+                </li>
+              )}
+              <li>
+                Email:{" "}
+                <a href={`mailto:${siteBusiness.email}`}>
+                  {siteBusiness.email}
+                </a>
+              </li>
+              <li>Người quản lý website: Lê Văn Sinh</li>
+            </ul>
+          ),
+        },
+        {
+          heading: "Quan hệ với Viettel",
+          content: (
+            <p>
+              ViettelWiFii.vn do {siteBusiness.legalName} vận hành để tư vấn và
+              nhận đăng ký lắp đặt dịch vụ Viettel. Đây không phải website chính
+              thức của Viettel. Tên và nhãn hiệu Viettel thuộc về chủ sở hữu,
+              được nhắc đến để mô tả dịch vụ.
+            </p>
           ),
         },
         {
@@ -62,10 +85,6 @@ export default function ContactPage() {
               <Link href="/dieu-khoan">Điều khoản sử dụng</Link>.
             </p>
           ),
-        },
-        {
-          heading: "Người quản lý",
-          content: <p>Lê Văn Sinh.</p>,
         },
       ]}
     />

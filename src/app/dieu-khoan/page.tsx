@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteInfoPage } from "@/components/site-pages/site-info-page";
+import { siteBusiness } from "@/lib/site-config";
 import { metadataForSiteRoute } from "@/lib/site-page-metadata";
 
 export const metadata: Metadata = metadataForSiteRoute("/dieu-khoan");
@@ -10,7 +11,7 @@ export default function TermsPage() {
     <SiteInfoPage
       path="/dieu-khoan"
       title="Điều khoản sử dụng"
-      intro="Điều khoản đang được rà soát về thông tin pháp lý, quyền sử dụng nội dung và điều kiện tiếp nhận yêu cầu tư vấn."
+      intro="Điều khoản áp dụng khi bạn xem thông tin và gửi yêu cầu tư vấn trên ViettelWiFii.vn."
       sections={[
         {
           heading: "Phạm vi thông tin",
@@ -26,9 +27,10 @@ export default function TermsPage() {
           heading: "Quan hệ với nhà mạng",
           content: (
             <p>
-              Việc nhắc đến nhãn hiệu hoặc dịch vụ của nhà mạng nhằm nhận diện
-              nội dung. Trang này không thay thế hợp đồng, điều khoản dịch vụ
-              hoặc kênh hỗ trợ chính thức của nhà mạng.
+              ViettelWiFii.vn không phải website chính thức của Viettel. Việc
+              nhắc đến nhãn hiệu hoặc dịch vụ của nhà mạng nhằm nhận diện nội
+              dung. Trang này không thay thế hợp đồng, điều khoản dịch vụ hoặc
+              kênh hỗ trợ chính thức của nhà mạng.
             </p>
           ),
         },
@@ -36,20 +38,10 @@ export default function TermsPage() {
           heading: "Yêu cầu tư vấn qua biểu mẫu",
           content: (
             <p>
-              Website có thể hiển thị biểu mẫu đăng ký tư vấn. Yêu cầu chỉ được
-              tiếp nhận khi máy chủ có cấu hình lưu trữ phù hợp; biểu mẫu không
-              đồng nghĩa với việc một hợp đồng dịch vụ đã được ký kết. Không gửi
-              mật khẩu, mã OTP hoặc giấy tờ tùy thân qua biểu mẫu.
-            </p>
-          ),
-        },
-        {
-          heading: "Nội dung đang được rà soát",
-          content: (
-            <p>
-              Quyền sử dụng văn bản, hình ảnh, phông chữ và tài nguyên tham
-              chiếu đang được xác minh. Chỉ nội dung đã được phê duyệt mới được
-              dùng trên bản công khai.
+              Khi bạn gửi biểu mẫu, chúng tôi gọi lại để tư vấn và xác nhận nhu
+              cầu lắp đặt. Việc gửi biểu mẫu không đồng nghĩa với việc một hợp
+              đồng dịch vụ đã được ký kết. Không gửi mật khẩu, mã OTP hoặc giấy
+              tờ tùy thân qua biểu mẫu.
             </p>
           ),
         },
@@ -57,12 +49,13 @@ export default function TermsPage() {
           heading: "Thông tin người quản lý và liên hệ",
           content: (
             <p>
-              Tên pháp lý, địa chỉ đầy đủ, email và điều kiện áp dụng còn cần
-              được xác nhận. Xem trang{" "}
+              Đơn vị vận hành: {siteBusiness.legalName}. Địa chỉ:{" "}
+              {siteBusiness.address}. Email: {siteBusiness.email}. Xem thêm
+              trang{" "}
               <Link className="underline underline-offset-4" href="/lien-he">
                 Liên hệ
-              </Link>{" "}
-              để biết thông tin hiện có.
+              </Link>
+              .
             </p>
           ),
         },
