@@ -76,3 +76,14 @@ Shadcn component khác **chỉ thêm khi clone archetype cần**: `pnpm dlx shad
 ## Security
 
 Không commit `.env.local`, bot token, chat ID, lead cá nhân, hoặc clone HTML chứa key bên thứ ba. Telegram credentials chỉ ở server. Chỉ kích hoạt tracking theo cấu hình consent phù hợp. Với website gốc bên thứ ba, xác minh quyền sử dụng logo, hình ảnh và nội dung trước khi public.
+
+## Deploy lên Cloudflare
+
+Từ 22/12/2026 web chạy trên Cloudflare Workers (tài khoản `sinh.dev.ops`), không còn trên Vercel.
+
+- Cloudflare tự build khi push lên GitHub: nhánh `main` lên production (`viettelwifii.vn`), các nhánh khác chỉ tạo bản xem trước.
+- Lệnh build: `pnpm build:cloudflare` chép code sang `.cf-build/`, chuyển sang dạng trang tĩnh rồi ghi ra `dist-cloudflare/`. Code gốc trong `src/` không bị sửa.
+- Form đăng ký chạy qua `cloudflare/worker.ts`, dùng lại nguyên `src/app/api/leads`.
+- Biến lúc build (`NEXT_PUBLIC_PHONE_NUMBER`, `NEXT_PUBLIC_ZALO_URL`, `NEXT_PUBLIC_GOOGLE_ADS_*`) đặt trong Cloudflare: Workers → viettelwifii → Settings → Builds → Variables.
+- Khoá server (Supabase, Telegram) là Worker secrets, nạp từ `.env.local` bằng `node scripts/cloudflare/push-secrets.mjs`.
+- Deploy thủ công từ máy: `pnpm deploy:cloudflare` (cần `npx wrangler login`).
