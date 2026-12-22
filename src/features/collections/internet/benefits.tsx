@@ -43,7 +43,7 @@ export function InternetBenefits() {
         <div className="flex flex-col items-center justify-between pb-8 md:flex-row md:pb-0">
           <div className="z-10 order-2 rounded-[20px] bg-[#fcfbfc] md:order-first md:bg-transparent">
             <img
-              alt="internet-statements"
+              alt="Internet cáp quang Viettel tốc độ cao"
               loading="lazy"
               width="698"
               height="402"

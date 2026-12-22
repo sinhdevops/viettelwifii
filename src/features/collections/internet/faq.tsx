@@ -17,7 +17,7 @@ export function InternetFaq() {
             ))}
           </div>
           <img
-            alt="FAQ"
+            alt="Câu hỏi thường gặp về lắp mạng Viettel"
             loading="lazy"
             width="544"
             height="402"

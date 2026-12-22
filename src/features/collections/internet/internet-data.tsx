@@ -215,20 +215,20 @@ export type InternetBenefitCardData = {
 };
 export const internetBenefits: readonly InternetBenefitCardData[] = [
   {
-    imageAlt: "internet-top",
+    imageAlt: "Internet Viettel cho cá nhân",
     image: "/icons/internet-top.svg",
     title: "Kết nối ổn định, tốc độ cao cho các nhu cầu cá nhân",
     description:
       "Dành cho các hoạt động cá nhân như xem phim, lướt web và làm việc từ xa",
   },
   {
-    imageAlt: "internet-connect",
+    imageAlt: "WiFi Viettel cho gia đình",
     image: "/icons/internet-connect.svg",
     title: "Mạng siêu khoẻ cho tất cả thành viên trong gia đình",
     description: "Dễ dàng chia sẻ kết nối cho nhiều thiết bị cùng lúc",
   },
   {
-    imageAlt: "internet-speed",
+    imageAlt: "Internet Viettel độ trễ thấp cho game thủ",
     image: "/icons/internet-speed.svg",
     title: "Tốc độ cao, độ trễ thấp cho trải nghiệm game đỉnh cao",
     description:

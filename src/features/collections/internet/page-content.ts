@@ -5,8 +5,9 @@ import type { PageContent } from "@/lib/content-schema";
 export const internetPageContent: PageContent = {
   status: "ready",
   kind: "collection",
-  title: "Internet Viettel - WiFi Cáp Quang Nhanh, Ổn Định, Giá Tốt",
-  description: "Internet Viettel - WiFi Cáp Quang Nhanh, Ổn Định, Giá Tốt",
+  title: "Lắp Mạng Internet, WiFi Viettel Đà Nẵng – Từ 195.000đ/tháng",
+  description:
+    "Đăng ký lắp mạng internet, WiFi cáp quang Viettel tại Đà Nẵng, Hội An: gói từ 195.000đ/tháng, tốc độ 300Mbps–1Gbps, tặng modem WiFi 6. Đăng ký online.",
   heading: "Trải nghiệm Internet không giới hạn Từ 195.000đ/tháng",
   sections: [],
   source: {

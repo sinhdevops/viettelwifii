@@ -1,4 +1,5 @@
 import { PageJsonLd } from "@/components/site-pages/page-json-ld";
+import { InternetJsonLd } from "@/features/collections/internet/internet-json-ld";
 import InternetCollection from "@/features/collections/internet/internet-collection";
 import { CollectionRuntime } from "@/features/collections/collection-runtime";
 import { FloatingContact } from "@/components/site/floating-contact";
@@ -12,6 +13,7 @@ export default function Page() {
   return (
     <>
       <PageJsonLd path="/internet" page={page} />
+      <InternetJsonLd />
       <InternetCollection />
       <CollectionRuntime key="/internet" />
       <FloatingContact />

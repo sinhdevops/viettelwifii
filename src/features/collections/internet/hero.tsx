@@ -67,7 +67,7 @@ export function InternetHero() {
       </div>
       <div className="absolute top-6 right-0 md:top-0">
         <img
-          alt="internet-banner"
+          alt="Lắp mạng internet WiFi Viettel Đà Nẵng"
           loading="lazy"
           width="610"
           height="421"

@@ -23,7 +23,7 @@ export function InternetInstallationOffer() {
       </div>
       <div className="pt-6 md:py-0">
         <img
-          alt="internet-request"
+          alt="Đăng ký lắp đặt internet Viettel"
           loading="lazy"
           width="459"
           height="459"
