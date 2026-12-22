@@ -1,0 +1,32 @@
+// Cloudflare Workers deploy of viettelwifii.vn.
+// Pages are a static export (scripts/cloudflare/build.mjs -> dist-cloudflare);
+// only /api/* runs the Worker, which reuses src/app/api/leads unchanged.
+// Server secrets (Supabase, Telegram) are Worker secrets, never in this file:
+// see scripts/cloudflare/push-secrets.mjs.
+{
+  "name": "viettelwifii",
+  "main": "cloudflare/worker.ts",
+  "account_id": "1a77c08b13c97ade82ddca11f8524886",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "alias": {
+    "next/server": "./cloudflare/next-server-shim.ts",
+    "server-only": "./cloudflare/empty.ts",
+  },
+  "assets": {
+    "directory": "./dist-cloudflare",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": ["/api/*"],
+  },
+  "routes": [
+    { "pattern": "viettelwifii.vn/*", "zone_name": "viettelwifii.vn" },
+    { "pattern": "www.viettelwifii.vn/*", "zone_name": "viettelwifii.vn" },
+  ],
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://viettelwifii.vn",
+    "LEAD_NOTIFY_MODE": "next",
+  },
+}

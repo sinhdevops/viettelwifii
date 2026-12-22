@@ -17,3 +17,8 @@ reports/
 work/
 .playwright-mcp/
 outputs/
+
+# Cloudflare static build
+.cf-build/
+dist-cloudflare/
+.wrangler/
